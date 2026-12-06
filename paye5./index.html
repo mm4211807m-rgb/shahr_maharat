@@ -1,1 +1,132 @@
-
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فرمانده‌ی تمرکز</title>
+<style>
+:root{--b1:#cde8ff;--b2:#f3dcff;--card:#fff;--tx:#25324a;--ln:#c3cde0;--ac:#7e57c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#141b33;--b2:#2b1b47;--card:#222c42;--tx:#eaf0ff;--ln:#55627e}}
+:root[data-theme="dark"]{--b1:#141b33;--b2:#2b1b47;--card:#222c42;--tx:#eaf0ff;--ln:#55627e}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--b1),var(--b2)) fixed;color:var(--tx);font-family:Tahoma,"Vazirmatn",sans-serif;padding:8px;text-align:center;position:relative;overflow-x:hidden}
+.bb{position:fixed;border-radius:50%;background:#fff6;animation:fb linear infinite;z-index:0;pointer-events:none}
+@keyframes fb{from{transform:translateY(105vh)}to{transform:translateY(-20vh)}}
+.main{position:relative;z-index:1}
+#top{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+#mw{width:62px;height:62px;flex:none;animation:fl 3s ease-in-out infinite}
+#mw.hp{animation:bn .6s}#mw.op{animation:sh .45s}
+@keyframes fl{50%{transform:translateY(-5px)}}@keyframes bn{40%{transform:scale(1.25) rotate(8deg)}}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#bub{background:var(--card);border-radius:18px;padding:8px 14px;font-size:15px;flex:1;text-align:right;box-shadow:0 3px 10px #0002;min-height:46px;display:flex;align-items:center}
+.bar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.bar span{background:var(--card);padding:4px 12px;border-radius:20px}
+#rule{display:inline-block;min-height:38px;background:linear-gradient(90deg,#7e57c2,#26a69a);color:#fff;font-weight:bold;font-size:17px;padding:6px 20px;border-radius:24px;margin:4px 0;box-shadow:0 3px 10px #0003}
+#arena{position:relative;min-height:clamp(230px,44vh,340px);background:var(--card);border-radius:24px;max-width:640px;margin:8px auto;overflow:hidden;padding:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;box-shadow:0 4px 14px #0002}
+#pads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,calc(4*27vh + 30px))}
+@media(orientation:portrait){#pads{grid-template-columns:repeat(2,1fr);width:min(300px,90%)}}
+.pad{aspect-ratio:1;border:5px solid #fff;border-radius:26px;font-size:clamp(26px,7vw,50px);color:#fff9;cursor:pointer;box-shadow:0 6px 0 #0003,0 8px 16px #0003;transition:transform .1s,filter .1s;padding:0}
+.pad.on{transform:scale(1.1);filter:brightness(1.5) saturate(1.3);box-shadow:0 0 0 6px #fff8,0 0 34px #fff}
+.it{position:absolute;top:0;font-size:clamp(38px,9vw,56px);background:none;border:0;padding:6px;cursor:pointer;animation:drop var(--d) linear forwards}
+@keyframes drop{from{transform:translateY(-70px)}to{transform:translateY(var(--h))}}
+#stim{font-size:clamp(66px,17vw,112px);min-height:1.25em;line-height:1.25}
+.rb{width:clamp(58px,17vw,86px);aspect-ratio:1;border-radius:20px;border:4px solid #fff;font-size:clamp(28px,8vw,40px);box-shadow:0 5px 0 #0003;cursor:pointer;color:#25324a;background:#fff;padding:0}
+.rb:active{transform:scale(.92)}
+#ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px;z-index:5;overflow:auto}
+#ovc{background:var(--card);border-radius:24px;padding:20px;max-width:480px;width:100%;line-height:1.9;max-height:94vh;overflow:auto}
+h2{margin:4px 0}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:16px;padding:12px 26px;font:inherit;font-size:17px;margin:6px;cursor:pointer;box-shadow:0 4px 0 #0003}
+input{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--ln);background:transparent;color:var(--tx);width:46%;text-align:center;-webkit-user-select:text;user-select:text}
+ul{text-align:right;margin:6px 0;padding-inline-start:18px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{border-bottom:1px solid var(--ln);padding:4px}
+.dep{font-size:13px;opacity:.85}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.fl{position:absolute;top:-10vh;animation:fall linear forwards}.bl{position:absolute;bottom:-10vh;animation:rise ease-in forwards}
+@keyframes fall{to{transform:translateY(118vh) rotate(400deg)}}@keyframes rise{to{transform:translateY(-120vh) translateX(40px)}}
+</style></head><body>
+<div id="bgs"></div>
+<div class="main">
+<div id="top"><div id="mw"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="40" ry="31" fill="#f4a6b8"/><path d="M50 27v58M27 42q9 6 0 14M73 42q-9 6 0 14M31 68q11-7 19 2M69 68q-11-7-19 2" stroke="#d97a94" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="37" cy="54" r="10" fill="#fff" stroke="#25324a" stroke-width="3"/><circle cx="63" cy="54" r="10" fill="#fff" stroke="#25324a" stroke-width="3"/><path d="M47 54h6" stroke="#25324a" stroke-width="3"/><circle cx="37" cy="55" r="3.5" fill="#25324a"/><circle cx="63" cy="55" r="3.5" fill="#25324a"/><path d="M40 72q10 9 20 0" stroke="#25324a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 34q30-40 60 0z" fill="#1e88e5" stroke="#fff" stroke-width="2"/><circle cx="50" cy="19" r="5" fill="#fdd835"/></svg></div><div id="bub"><b id="msg"></b></div></div>
+<div class="bar"><span id="lv"></span><span id="er"></span><span id="pr"></span><span id="st"></span><span id="mu" style="cursor:pointer">🔊</span></div>
+<div id="rule">🎖️ آماده‌ای فرمانده؟</div>
+<div id="arena"></div>
+</div>
+<div id="ov"><div id="ovc"></div></div>
+<script>
+const $=i=>document.getElementById(i),fa=n=>n.toLocaleString('fa-IR'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LV=[
+{nm:'رمز پایگاه',sk:'حافظه‌ی کاری',ic:'🔐',tx:'پادهای رنگی به ترتیب روشن می‌شوند. دستور امروز: برعکس! از آخری شروع کن تا اولی. اگر اشتباه کنی، دوباره نشان می‌دهم.'},
+{nm:'نگهبان ایست',sk:'کنترل تکانه',ic:'🛑',tx:'از بالا تصویر می‌افتد. دوست‌ها (🍎 ⭐ 🌸) را بزن و دشمن‌ها (💣 👾) را نزن! وسط مأموریت قانون برعکس می‌شود. اول یک دور تمرینی بدون امتیاز داری.'},
+{nm:'سربازِ حواس‌جمع',sk:'توجه و به‌روزرسانی حافظه',ic:'🎯',tx:'نشانه‌ها یکی‌یکی می‌آیند. اگر نشانه با نشانه‌ی قبلی یکی بود، سریع «همان!» را بزن. اول یک دور تمرینی داری.'},
+{nm:'قانونِ متغیر',sk:'انعطاف ذهنی',ic:'🔁',tx:'یک شکل رنگی می‌آید. دستور می‌گوید بر اساس رنگ جواب بده یا شکل، و وسط کار عوض می‌شود. اول یک دور تمرینی داری.'},
+{nm:'مأموریت نهایی',sk:'حافظه با حواس‌پرتی',ic:'🏆',tx:'یک رمز ۴تایی را حفظ کن، بعد نگهبان ایست بازی کن و آخر، رمز را به همان ترتیب به یاد بیاور. دو بار!'}];
+const TH=[[1,2,4,6],[3,5,8,11],[3,5,8,11],[2,4,7,10],[3,6,9,12]];
+let L=0,err=0,prac=false,R=[],fn='',ln='',AC,bg=1,bi=0,bt,inRes,lock=true,exp=[],pos=0;
+function tone(f,d=.2,ty='sine',v=.15){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const M=[392,440,523,587,659,784,659,587,523,440,392,330];
+function bgm(){clearInterval(bt);if(bg)bt=setInterval(()=>tone(M[bi++%M.length],.45,'triangle',.03),430)}
+$('mu').onclick=()=>{bg=!bg;$('mu').textContent=bg?'🔊':'🔇';bgm()};
+function say(s,m){$('msg').textContent=s;if(m){const e=$('mw');e.className='';void e.offsetWidth;e.className=m=='happy'?'hp':'op'}}
+const setRule=t=>$('rule').textContent=t;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function hud(){$('lv').textContent='مأموریت '+fa(L+1)+' از '+fa(LV.length);$('er').textContent='اشتباه: '+fa(err);$('pr').textContent=prac?'🧪 دور تمرینی (بدون امتیاز)':'⭐ مرحله‌ی اصلی';$('st').textContent='⭐ '+fa(R.reduce((s,r)=>s+r.sc,0))}
+function bad(m){if(!prac){err++;hud()}tone(170,.25,'square',.12);say(m||'اشکال نداره، ادامه بده 💪','op')}
+function good(m){tone(660,.15);say(m||'آفرین! ✅','happy')}
+for(let k=0;k<9;k++){const b=document.createElement('div');b.className='bb';const s=14+Math.random()*40;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*96}vw;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*15}s`;$('bgs').appendChild(b)}
+/* مأموریت ۱: پادها */
+const PC=['#ef5350','#42a5f5','#ffca28','#66bb6a'],SY=['★','●','▲','■'],NT=[262,330,392,523];
+function mk(n){const a=[];while(a.length<n){const x=Math.floor(Math.random()*4);if(a[a.length-1]!==x)a.push(x)}return a}
+function lit(i,d=600){const p=document.querySelectorAll('.pad')[i];p.classList.add('on');tone(NT[i],.5,'triangle');setTimeout(()=>p.classList.remove('on'),d)}
+function padTap(i){if(lock)return;lit(i,250);if(i==exp[pos]){pos++;if(pos==exp.length){lock=true;inRes(true)}}else{lock=true;inRes(false)}}
+async function run1(){const A=$('arena');A.innerHTML='<div id="pads"></div>';PC.forEach((c,i)=>{const b=document.createElement('button');b.className='pad';b.style.background=`radial-gradient(circle at 30% 25%,#fff8,${c} 55%)`;b.textContent=SY[i];b.onpointerdown=e=>{e.preventDefault();padTap(i)};$('pads').appendChild(b)});
+setRule('🎖️ دستور: برعکس ⬅️');
+for(let q=0;q<3;q++){const seq=mk(q<2?3:4);let ok=false;while(!ok){lock=true;say('خوب نگاه کن، فرمانده! 👀');await sleep(900);for(const x of seq){lit(x);await sleep(800)}exp=seq.slice().reverse();pos=0;lock=false;say('حالا برعکس بزن! ⬅️');ok=await new Promise(r=>inRes=r);if(ok){good();[523,659,784].forEach((f,k)=>setTimeout(()=>tone(f,.2),k*100))}else bad('نشد! یک بار دیگر با دقت 💪');await sleep(1300)}}}
+/* مأموریت ۲ و ۵: نگهبان ایست */
+const FR=['🍎','⭐','🌸','🍌','🐱'],EN=['💣','👾','🦂','🕷️'];
+const RT={f:'🟢 دوست‌ها را بزن! (دشمن‌ها را نزن)',e:'🔴 قانون عوض شد! حالا فقط دشمن‌ها را بزن!'};
+function gng(n,ruleAt,gap=1500,dur=4500){return new Promise(res=>{const A=$('arena');A.style.setProperty('--h',A.clientHeight+'px');let i=0,done=0,prev='';const f1=()=>{if(++done==n)res()};
+const sp=()=>{const k=i++,rule=ruleAt(k),isF=Math.random()<.5;if(rule!=prev){setRule(RT[rule]);if(prev){tone(700,.3,'square',.1);say('قانون عوض شد! 🔁')}prev=rule}
+const e=document.createElement('button');e.className='it';e.textContent=isF?FR[k%FR.length]:EN[k%EN.length];e.style.left=(4+Math.random()*78)+'%';e.style.setProperty('--d',dur+'ms');const tg=(rule=='f')==isF;let h=false;
+e.onpointerdown=ev=>{ev.preventDefault();if(h)return;h=true;e.remove();if(tg)good('آفرین! 🎯');else bad('این را نباید می‌زدی! اشکال نداره 💪');f1()};
+e.onanimationend=()=>{if(h)return;h=true;e.remove();if(tg)bad('یکی را از دست دادی! دقت کن 👀');f1()};A.appendChild(e)};
+sp();const iv=setInterval(()=>{if(i>=n){clearInterval(iv);return}sp()},gap)})}
+async function pm(f,np,nm){$('arena').innerHTML='';prac=true;hud();say('دور تمرینی! 🧪 بدون امتیاز');await f(np);await sleep(800);prac=false;hud();say('حالا مرحله‌ی اصلی! 🚀');await sleep(1200);$('arena').innerHTML='';await f(nm)}
+const run2=()=>pm(n=>gng(n,k=>n<10||k<12?'f':'e'),5,24);
+/* مأموریت ۳: یک‌قبلی */
+const NS=['🔺','🟦','⭐','🔵','🟩'];
+async function nback(n){const A=$('arena');A.innerHTML='<div id="stim"></div><button class="b" id="hit">همان! 👆</button>';setRule('🎯 اگر با قبلی یکی بود، «همان!» را بزن');let tapped=false,match=false,prev=-1;
+$('hit').onpointerdown=e=>{e.preventDefault();if(tapped)return;tapped=true;if(match)good('درسته، یکی بود! ✅');else bad('این با قبلی یکی نبود، اشکال نداره 💪')};
+for(let i=0;i<n;i++){let s;if(i>0&&Math.random()<.3)s=prev;else{do{s=Math.floor(Math.random()*5)}while(s==prev)}match=i>0&&s==prev;tapped=false;$('stim').textContent=NS[s];tone(400+s*60,.12,'triangle',.08);await sleep(1700);$('stim').textContent='';await sleep(500);if(match&&!tapped)bad('یکی بود و نزدی! 👀');prev=s}}
+const run3=()=>pm(nback,6,20);
+/* مأموریت ۴: قانون متغیر */
+const SHP=['●','■','▲'],CLR=['#ef5350','#42a5f5','#43a047'];
+async function flex(n){const A=$('arena');A.innerHTML='<div id="stim"></div><div id="rsp" style="display:flex;gap:14px"></div>';let rule=Math.random()<.5?'c':'s',run=0,prev='';
+for(let i=0;i<n;i++){if(run<=0){if(i>0)rule=rule=='c'?'s':'c';run=2+Math.floor(Math.random()*3)}run--;
+if(rule!=prev){setRule(rule=='c'?'🎨 بر اساس رنگ جواب بده':'🔷 بر اساس شکل جواب بده');if(prev){tone(700,.3,'square',.1);say('قانون عوض شد! 🔁')}prev=rule}
+const c=Math.floor(Math.random()*3),s=Math.floor(Math.random()*3),st=$('stim');st.textContent=SHP[s];st.style.color=CLR[c];const rs=$('rsp');rs.innerHTML='';
+const ans=await new Promise(r=>{[0,1,2].forEach(j=>{const b=document.createElement('button');b.className='rb';if(rule=='c')b.style.background=CLR[j];else b.textContent=SHP[j];b.onpointerdown=e=>{e.preventDefault();r(j)};rs.appendChild(b)})});
+if(ans==(rule=='c'?c:s))good('درست! ✅');else bad();await sleep(350)}$('stim').style.color=''}
+const run4=()=>pm(flex,6,16);
+/* مأموریت ۵ */
+const SYM=['🌸','🍎','⭐','🐱','🐘','🚗'];
+async function run5(){const A=$('arena');for(let r=0;r<2;r++){const code=shuf(SYM.slice()).slice(0,4);A.innerHTML='<div style="font-size:clamp(34px,10vw,64px)">'+code.join(' ')+'</div>';setRule('🧠 رمز را حفظ کن!');say('رمز را خوب نگاه کن! 👀');tone(600,.2);await sleep(4500);A.innerHTML='';await gng(8,()=>'f');
+const got=[];A.innerHTML='<div id="slots" style="font-size:clamp(30px,8vw,54px);min-height:1.4em">❔ ❔ ❔ ❔</div><div id="rsp" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"></div>';setRule('🔐 رمز را به همان ترتیب وارد کن');say('رمز چی بود؟ 🤔');
+await new Promise(res=>{shuf(SYM.slice()).forEach(e=>{const b=document.createElement('button');b.className='rb';b.textContent=e;b.onpointerdown=ev=>{ev.preventDefault();if(got.length>=4)return;got.push(e);tone(500+got.length*60,.12);$('slots').textContent=got.concat(Array(4-got.length).fill('❔')).join(' ');if(got.length==4)res()};$('rsp').appendChild(b)})});
+let bd=0;code.forEach((e,k)=>{if(got[k]!=e)bd++});err+=bd;hud();$('slots').textContent=code.join(' ');say(bd?'رمز درست این بود. اشکال نداره 💪':'عالی! رمز را درست به یاد آوردی! 🎉',bd?'op':'happy');await sleep(2600)}}
+const RUN=[run1,run2,run3,run4,run5];
+/* جشن و پایان */
+const score=()=>{const t=TH[L];return err<=t[0]?5:err<=t[1]?4:err<=t[2]?3:err<=t[3]?2:1};
+function celebrate(n=44){const f=document.createElement('div');f.id='fx';document.body.appendChild(f);const F=['🌸','🌼','🌺','🌷','💐','🌻'];
+for(let k=0;k<n;k++){const s=document.createElement('span'),b=k%3==0;s.textContent=b?'🎈':F[k%F.length];s.className=b?'bl':'fl';s.style.cssText=`left:${Math.random()*94}vw;font-size:${24+Math.random()*28}px;animation-delay:${Math.random()*1.6}s;animation-duration:${3+Math.random()*2.4}s;`+(b?`filter:hue-rotate(${Math.floor(Math.random()*360)}deg)`:'');f.appendChild(s)}
+setTimeout(()=>f.remove(),7000);[523,659,784,1047,784,1047,1319].forEach((q,k)=>setTimeout(()=>tone(q,.3,'triangle',.18),k*130))}
+function show(h){$('ovc').innerHTML=h;$('ov').style.display='flex'}
+function fin(){prac=false;const sc=score(),v=LV[L];R[L]={nm:v.nm,sk:v.sk,sc,err};hud();celebrate();say('دمت گرم '+fn+'! 🎉','happy');
+setTimeout(()=>{show(`<div style="font-size:42px">${'⭐'.repeat(sc)}${'☆'.repeat(5-sc)}</div><h2>دمت گرم ${fn}! 💪</h2><p>امتیاز این مأموریت: <b>${fa(sc)} از ۵</b><br>${sc==5?'بی‌نقص بود، فرمانده!':sc>=3?'خیلی خوب فرماندهی کردی!':'ادامه بده، هر بار قوی‌تر می‌شوی!'}</p><button class="b" id="nx">${L>=LV.length-1?'دیدن گزارش':'مأموریت بعدی'}</button>`);$('nx').onclick=()=>{if(L>=LV.length-1)report();else{L++;begin()}}},1300)}
+function begin(){err=0;prac=false;lock=true;const v=LV[L];$('arena').innerHTML='';setRule('🎖️ مأموریت '+fa(L+1)+': '+v.nm);hud();say('منتظر دستور شما هستم، فرمانده! 🎖️');
+show(`<h2>مأموریت ${fa(L+1)}: ${v.nm}</h2><div style="font-size:46px">${v.ic}</div><p>${v.tx}</p><div class="dep">مهارت: ${v.sk}</div><button class="b" id="pl">بزن بریم!</button>`);
+$('pl').onclick=async()=>{tone(440,.1);$('ov').style.display='none';await sleep(400);await RUN[L]();fin()}}
+function report(){celebrate(70);const tot=R.reduce((s,r)=>s+r.sc,0),mn=Math.min(...R.map(r=>r.sc)),date=new Date().toLocaleDateString('fa-IR'),rk=tot>=22?'🥇 فرمانده‌ی طلایی':tot>=16?'🥈 فرمانده‌ی نقره‌ای':'🥉 فرمانده‌ی برنزی';
+const note=mn>=4?'در همه‌ی مهارت‌ها عملکرد خوبی داشت.':'تمرین بیشتر مفید است در: '+R.filter(r=>r.sc==mn).map(r=>r.sk).join('، ')+'.';
+const rows=R.map((r,i)=>`<tr><td>${fa(i+1)}</td><td>${r.nm}</td><td>${r.sk}</td><td>${fa(r.sc)} از ۵</td></tr>`).join('');
+show(`<div class="dep">🏫 دپارتمان مشاوره دبستان دخترانه ونداد</div><h2>🎖️ گزارش فرمانده‌ی تمرکز</h2><p><b>${fn} ${ln}</b><br><span class="dep">${date}</span></p><div style="font-size:24px">${rk}</div><div style="font-size:28px">⭐ ${fa(tot)} از ${fa(R.length*5)}</div><table><tr><th>#</th><th>مأموریت</th><th>مهارت</th><th>امتیاز</th></tr>${rows}</table><p>${note}</p><p class="dep">مناسب یادگیری: حافظه‌ی کاری، توجه پایدار، کنترل تکانه و انعطاف ذهنی.<br>این گزارش حاصل یک بازی تمرینی است و جای ارزیابی تخصصی را نمی‌گیرد.</p><p style="background:#ffd54f;color:#25324a;border-radius:14px;padding:8px;font-weight:bold">📸 حالا برای نشان دادن امتیازت به مشاورت، اسکرین‌شات بگیر و بفرست!</p><button class="b" onclick="location.reload()">بازی دوباره</button>`)}
+show(`<div class="dep">🏫 دپارتمان مشاوره دبستان دخترانه ونداد</div><h2>🎖️ فرمانده‌ی تمرکز</h2><p style="margin:2px">سلام فرمانده! من «سرهنگ مغزی» هستم 💪 ۵ مأموریت متفاوت منتظر توست.</p><p style="margin:4px"><b>اسمت را بنویس:</b></p><input id="fn" placeholder="نام" autocomplete="off"> <input id="ln" placeholder="نام خانوادگی" autocomplete="off"><p style="margin:10px 0 0"><b>هدف بازی؛ تمرین مهارت‌هایی که یادگیری را آسان‌تر می‌کنند:</b></p><ul><li><b>حافظه‌ی کاری:</b> نگه داشتن چند مرحله از توضیح معلم و حل مسئله‌های ذهنی</li><li><b>توجه پایدار:</b> تمرکز تا آخر درس و تکلیف</li><li><b>کنترل تکانه:</b> فکر کردن قبل از جواب دادن</li><li><b>انعطاف ذهنی:</b> عوض کردن روش و قانون‌های تازه</li></ul><div id="er2" style="color:#e53935;min-height:22px"></div><button class="b" id="go">شروع مأموریت</button>`);
+$('go').onclick=()=>{fn=$('fn').value.trim();ln=$('ln').value.trim();if(!fn||!ln){$('er2').textContent='لطفاً نام و نام خانوادگی را بنویس 🙂';return}tone(440,.1);bgm();begin()};
+</script></body></html>
