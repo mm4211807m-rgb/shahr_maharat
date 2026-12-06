@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آینده در دستان تو</title>
+<style>
+:root{--ink:#2a1b4d;--soft:#6b5b95;--lilac:#f2ecfc;--card:#fff;--violet:#7c4dcc;--deep:#241447;--teal:#14b8a6;--mint:#d5f5ef;--pink:#f472b6;--blush:#fde7f1;--line:#e3d9f5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Vazirmatn","Vazir","Tahoma","Segoe UI",sans-serif;background:var(--lilac);color:var(--ink);line-height:1.9;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.sky{background:radial-gradient(circle at 80% 0,#5b34a8 0,transparent 55%),radial-gradient(circle at 10% 100%,#0f766e 0,transparent 50%),var(--deep);color:#fff;padding:18px 16px 26px;position:relative;overflow:hidden}
+.sky h1{font-size:1.15rem;font-weight:800;text-align:center;letter-spacing:0}
+.sky .tw{position:absolute;inset:0;pointer-events:none}
+.sky .tw i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3.5s infinite ease-in-out}
+@keyframes tw{50%{opacity:.1}}
+.path{display:flex;align-items:center;justify-content:center;max-width:520px;margin:14px auto 0;position:relative;z-index:1}
+.node{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;background:#3b2a6e;color:#b9a9e6;border:2px solid #5b4a94;flex:none;transition:.4s}
+.node.cur{background:#fff;color:var(--violet);box-shadow:0 0 0 6px rgba(45,212,191,.35),0 0 22px #2dd4bf;border-color:#fff}
+.node.done{background:var(--teal);color:#fff;border-color:#99f6e4}
+.seg{flex:1;height:4px;background:#4b3a85;border-radius:4px;position:relative;overflow:hidden}
+.seg b{position:absolute;inset:0;background:linear-gradient(270deg,#2dd4bf,#f9a8d4);transform-origin:right;transform:scaleX(0);transition:transform .6s}
+.seg.on b{transform:scaleX(1)}
+main{max-width:760px;margin:-14px auto 40px;padding:0 14px;position:relative}
+.card{background:var(--card);border-radius:26px;padding:24px 22px;box-shadow:0 10px 30px rgba(80,50,140,.12);margin-bottom:16px;border:1px solid var(--line)}
+.hero{text-align:center;padding-top:30px}
+.hero h2{font-size:clamp(2rem,7vw,3rem);line-height:1.3;font-weight:900;background:linear-gradient(100deg,#7c4dcc,#14b8a6 60%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--soft);font-size:1.1rem;margin:6px 0 16px}
+.hero p{max-width:520px;margin:0 auto 14px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.chip{display:inline-block;padding:3px 14px;border-radius:999px;font-size:.88rem;background:var(--mint);color:#0f5f56;font-weight:600}
+.chip.p{background:var(--blush);color:#9d2a64}
+.chip.v{background:#ece3fb;color:#5b34a8}
+input[type=text]{width:min(340px,100%);font:inherit;padding:12px 18px;border:2px solid var(--line);border-radius:16px;text-align:center;background:#faf7ff;color:var(--ink)}
+input[type=text]:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 4px rgba(124,77,204,.18)}
+.btn{border:0;border-radius:16px;padding:12px 28px;font-weight:700;font-size:1.05rem;background:linear-gradient(100deg,#7c4dcc,#9b6ee8);color:#fff;box-shadow:0 8px 18px rgba(124,77,204,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:#fff;color:var(--violet);border:2px solid var(--violet);box-shadow:none}
+.btn.teal{background:linear-gradient(100deg,#0d9488,#2dd4bf);box-shadow:0 8px 18px rgba(20,184,166,.35)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.scene{display:flex;gap:16px;align-items:flex-start}
+.scene svg{flex:none;width:84px;height:auto}
+.scene h3{font-size:1.3rem;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 18px;margin-top:12px;font-size:1.02rem;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--violet);background:#faf6ff;transform:translateX(-4px)}
+.opt:disabled{cursor:default;opacity:.6}
+.opt.pick{opacity:1;border-color:var(--teal);background:var(--mint)}
+.hint{background:#fff8e6;border:1px dashed #e9b949;border-radius:16px;padding:10px 16px;margin-top:12px;color:#6b4f00}
+.fb{border-right:6px solid var(--teal)}
+.fb h4{margin:8px 0 2px;color:var(--violet)}
+.pts{float:left;font-weight:800;color:#0d9488}
+.sum li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum li:last-child{border:0}
+.big{font-size:2.4rem;font-weight:900;color:var(--violet);line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:center;margin:12px 0}
+.grid div{background:var(--lilac);border-radius:18px;padding:12px}
+.note{background:var(--blush);border-radius:16px;padding:12px 16px;font-size:.92rem;color:#7a2350;margin-top:14px}
+ul.q{padding-right:20px}
+.fade{animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:520px){.scene{flex-direction:column;align-items:center;text-align:center}.card{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.sky,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}main{margin:0}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="tw" id="tw"></div>
+  <h1>آینده در دستان تو</h1>
+  <div class="path" id="path" aria-label="پیشرفت مراحل"></div>
+</header>
+<main id="app"></main>
+
+<script>
+"use strict";
+const FA = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const SKILLS = ["تصمیم‌گیری آگاهانه","پیش‌بینی پیامد","خودشناسی","جرئت‌مندی","همدلی","مسئولیت‌پذیری","تفکر انتقادی و امنیت دیجیتال","حل مسئله و مدیریت زمان"];
+
+const STAGES = [
+ {title:"نقطه شروع",topic:"برنامه‌ریزی و اولویت‌بندی",
+  story:"فردا امتحان علوم داری، برای ارائه گروهی هم باید آماده شوی و به دوستت قول داده‌ای کمکش کنی. خسته‌ای و نمی‌دانی از کجا شروع کنی. ساعت ۴ بعدازظهر است.",
+  hint:"از خودت بپرس: کدام کار موعد نزدیک‌تری دارد؟ کدام کار را می‌شود زمان‌بندی کرد؟ قولی که دادم را چطور می‌توانم محترمانه نگه دارم؟",
+  choices:[
+   {t:"همین حالا به دوستم کمک می‌کنم و بعد با وقت باقی‌مانده درس می‌خوانم.",skill:"مسئولیت‌پذیری",pts:1,
+    out:"دوستت خوشحال می‌شود و به قولت عمل کرده‌ای. ولی شب که می‌رسد، وقت و انرژی کمتری برای علوم داری و استرس بیشتر می‌شود.",
+    ins:"وفا به قول مهم است؛ اما می‌شود زمانش را هماهنگ کرد تا کار فوری‌تر هم جا بماند."},
+   {t:"یک برگه برمی‌دارم: اول مرور علوم، بعد آماده‌سازی ارائه، و به دوستم پیشنهاد می‌دهم فردا بعد از امتحان کمکش کنم.",skill:"حل مسئله و مدیریت زمان",pts:3,
+    out:"ذهنت منظم‌تر می‌شود و کارها یکی‌یکی انجام می‌شوند. دوستت شاید کمی منتظر بماند، ولی از صداقت و برنامه‌ی تو باخبر است.",
+    ins:"نوشتن کارها و زمانشان، حجم فکرها را سبک می‌کند. گفتن «الان نه، اما این موقع» هم نوعی مهربانی است."},
+   {t:"اول کمی استراحت می‌کنم تا انرژی بگیرم و بعد ببینم چه می‌شود.",skill:"خودشناسی",pts:2,
+    out:"استراحت کوتاه به تو انرژی می‌دهد. اما چون برنامه‌ای نداری، ممکن است دوباره سردرگم شوی و وقت از دستت برود.",
+    ins:"شناختن خستگی خودت ارزشمند است. استراحت با زمان‌سنج و برنامه بعدش، بهتر جواب می‌دهد."}]},
+ {title:"انتخاب در دوستی",topic:"همدلی و جرئت‌مندی",
+  story:"یکی از دوستان صمیمی‌ات می‌گوید: «اگر واقعاً دوست من هستی، با سارا بازی نکن و او را از جمع کنار بگذار.» همه منتظرند ببینند تو چه می‌کنی.",
+  hint:"به حال هر سه نفر فکر کن: دوستت، سارا و خودت. وقتی کسی را کنار می‌گذارند چه حسی دارد؟ آیا می‌شود نظر خودت را مؤدبانه گفت؟",
+  choices:[
+   {t:"می‌گویم باشه و دیگر با سارا بازی نمی‌کنم تا دوستم ناراحت نشود.",skill:"همدلی",pts:1,
+    out:"جمع فعلاً آرام می‌شود. اما سارا احساس تنهایی می‌کند و ممکن است تو هم بعداً از این تصمیم معذب باشی.",
+    ins:"خواستن پذیرفته شدن طبیعی است. فشار جمع گاهی ما را از چیزی که واقعاً دوست داریم دور می‌کند."},
+   {t:"بدون اینکه چیزی بگویم بهانه می‌آورم و از جمع دور می‌شوم.",skill:"حل مسئله و مدیریت زمان",pts:2,
+    out:"از فشار فوری دور می‌شوی و کسی ناراحت نمی‌شود. اما مسئله حل نشده می‌ماند و ممکن است دوباره پیش بیاید.",
+    ins:"فاصله گرفتن می‌تواند راهی برای آرام شدن باشد. بعد از آن می‌شود تصمیم گرفت که حرفی هم بزنیم یا نه."},
+   {t:"محترمانه می‌گویم: «من تو را دوست دارم، ولی دوستی یعنی کسی را کنار نگذاشتن. دوست دارم با هردوی شما دوست باشم.»",skill:"جرئت‌مندی",pts:3,
+    out:"شاید دوستت اول ناراحت شود، اما می‌داند نظرت را با احترام گفته‌ای. سارا هم حس امنیت می‌کند و احتمال دارد دوستی‌ها قوی‌تر شوند.",
+    ins:"جرئت‌مندی یعنی گفتن نظر بدون توهین و بدون تسلیم شدن."}]},
+ {title:"پشت صفحه",topic:"امنیت دیجیتال و تفکر انتقادی",
+  story:"در یک برنامه، شخصی ناشناس پیام می‌دهد: «تبریک! برنده جایزه شدی. برای ارسال جایزه، نام مدرسه، شماره تماس و یک عکس از خودت بفرست.»",
+  hint:"از خودت بپرس: این فرد را از کجا می‌شناسم؟ چرا کسی که مرا نمی‌شناسد جایزه می‌دهد؟ اگر اطلاعاتم دست او بیفتد چه می‌شود؟ چه بزرگ‌تری می‌تواند کمک کند؟",
+  choices:[
+   {t:"می‌پرسم: «شما کی هستید و جایزه چیست؟» و منتظر جواب می‌مانم.",skill:"تفکر انتقادی و امنیت دیجیتال",pts:2,
+    out:"سؤال پرسیدن خوب است. ولی ادامه گفت‌وگو با فرد ناشناس ممکن است او را ترغیب کند و جواب‌های قشنگ او دلیلی بر درست بودن نیست.",
+    ins:"سؤال کردن قدم اول تفکر انتقادی است. در فضای مجازی، حرف قشنگ لزوماً حرف درست نیست."},
+   {t:"عکس و اطلاعات را می‌فرستم؛ جایزه‌ها همیشه خوبند!",skill:"پیش‌بینی پیامد",pts:1,
+    out:"جایزه‌ای نمی‌رسد و اطلاعات شخصی‌ات در اختیار کسی است که نمی‌شناسی. ممکن است پیام‌های ناخواسته یا مزاحمت پیش بیاید.",
+    ins:"هیجان جایزه گاهی جلوی فکر کردن را می‌گیرد. نام مدرسه، شماره و عکس، اطلاعات شخصی هستند و محافظت از آن‌ها مهم است."},
+   {t:"جواب نمی‌دهم، پیام را به پدر یا مادر یا معلمم نشان می‌دهم و حساب را مسدود می‌کنم.",skill:"تفکر انتقادی و امنیت دیجیتال",pts:3,
+    out:"اطلاعاتت محفوظ می‌ماند. بزرگ‌تری که به او اعتماد داری کمک می‌کند گزارش بدهی تا برای دیگران هم دردسر نشود.",
+    ins:"کمک خواستن از بزرگ‌ترها نشانه‌ی هوشیاری است، نه ضعف."}]},
+ {title:"یک تصمیم سخت",topic:"صداقت و مسئولیت‌پذیری",
+  story:"صبح امتحان است و تو آماده نیستی. دوستت آهسته می‌گوید: «بیا جواب‌ها را از روی برگه من نگاه کن.» دلت می‌تپد.",
+  hint:"به چند ساعت بعد و چند هفته بعد فکر کن: هر انتخاب چه حسی به تو می‌دهد؟ چه چیزی را می‌توانم الان انجام دهم تا دفعه بعد آماده‌تر باشم؟",
+  choices:[
+   {t:"نگاه می‌کنم؛ فقط همین یک بار!",skill:"مسئولیت‌پذیری",pts:1,
+    out:"شاید نمره‌ات بالاتر شود، ولی نمی‌فهمی چه چیزی را بلد نیستی. نگرانی از لو رفتن هم همراهت می‌ماند و دوستت هم در خطر است.",
+    ins:"تقلب نتیجه را تغییر می‌دهد، اما یادگیری را نه. فشار نمره گاهی تصمیم را سخت می‌کند."},
+   {t:"به معلم می‌گویم که آماده نیستم و می‌پرسم می‌توانم بعداً امتحان بدهم یا نه.",skill:"مسئولیت‌پذیری",pts:2,
+    out:"صداقت نشان داده‌ای. شاید معلم موافقت کند، شاید هم نه؛ ولی با مسئولیت رفتار کرده‌ای و می‌توانی برای دفعه بعد برنامه بریزی.",
+    ins:"راست گفتن همیشه آسان نیست، اما اعتماد می‌سازد. نتیجه هرچه باشد، تو مسیر را انتخاب کرده‌ای."},
+   {t:"به دوستم می‌گویم «ممنون، نه» و هرچه بلدم را می‌نویسم.",skill:"جرئت‌مندی",pts:3,
+    out:"نمره‌ات شاید عالی نباشد، اما آنچه نوشته‌ای مال خودت است. می‌فهمی کدام بخش‌ها را باید بیشتر مرور کنی.",
+    ins:"نمره یک اطلاعات است، نه ارزش تو. پذیرفتن نتیجه، قدم اول برای بهتر شدن است."}]},
+ {title:"آینده من",topic:"خودشناسی و تصمیم‌گیری",
+  story:"مدرسه یک فعالیت گروهی برگزار می‌کند و هر نفر باید مسئولیتی انتخاب کند. تو می‌توانی سراغ کاری آشنا بروی، تجربه‌ای تازه داشته باشی یا با گروه درباره‌ی تقسیم عادلانه گفت‌وگو کنی.",
+  hint:"از خودت بپرس: چه کاری را دوست دارم؟ چه چیزی را می‌خواهم یاد بگیرم؟ بقیه‌ی گروه چه می‌خواهند؟ چطور همه سهم منصفانه‌ای داشته باشند؟",
+  choices:[
+   {t:"کاری را برمی‌دارم که قبلاً انجام داده‌ام و در آن مطمئنم.",skill:"خودشناسی",pts:2,
+    out:"کارت را خوب و سریع انجام می‌دهی و گروه به تو تکیه می‌کند. ولی شاید فرصت یادگیری چیز تازه را از دست بدهی.",
+    ins:"شناخت توانمندی‌هایت ارزشمند است. گاهی کنار آن می‌شود یک چالش کوچک هم اضافه کرد."},
+   {t:"کاری را انتخاب می‌کنم که تا حالا نکرده‌ام، حتی اگر کمی بترسم.",skill:"تصمیم‌گیری آگاهانه",pts:2,
+    out:"چیز تازه‌ای یاد می‌گیری و به خودت اعتماد بیشتری پیدا می‌کنی. ممکن است در ابتدا کند باشی و کمک بخواهی.",
+    ins:"تجربه‌ی تازه، توانایی تازه می‌سازد. کمک خواستن هم بخشی از یادگیری است."},
+   {t:"با گروه گفت‌وگو می‌کنم تا هر کس کاری را که دوست دارد یا می‌خواهد امتحان کند انتخاب کند و سهم‌ها منصفانه باشد.",skill:"همدلی",pts:3,
+    out:"گروه احساس می‌کند حرفش شنیده شده است. شاید زمان بیشتری ببرد، ولی همکاری راحت‌تر و منصفانه‌تر می‌شود.",
+    ins:"گفت‌وگو چند نگاه را کنار هم می‌گذارد. گوش دادن و گفتن، هر دو لازم است."}]}
+];
+
+const S = {name:"",i:0,hints:0,score:0,picks:[],hinted:{}};
+const $ = id => document.getElementById(id);
+const app = $("app");
+
+function girl(){return `<svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6ee8"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M22 60q-8 40 6 52h44q14-12 6-52z" fill="#3b2a6e"/><path d="M28 112q22 20 44 0l6 18H22z" fill="url(#g1)"/><circle cx="50" cy="48" r="26" fill="#ffd9b8"/><path d="M22 52q-4-36 28-36t28 36q-6-22-28-22t-28 22z" fill="#3b2a6e"/><circle cx="41" cy="52" r="3" fill="#2a1b4d"/><circle cx="59" cy="52" r="3" fill="#2a1b4d"/><path d="M42 62q8 7 16 0" stroke="#c2527a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 22l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#f9a8d4"/></svg>`}
+
+function drawPath(){
+  let h="";
+  for(let k=0;k<5;k++){
+    const cls = k<S.i ? "done" : k===S.i && S.i<5 ? "cur" : "";
+    h += `<div class="node ${cls}">${cls==="done"?"★":FA(k+1)}</div>`;
+    if(k<4) h += `<div class="seg ${k<S.i?"on":""}"><b></b></div>`;
+  }
+  $("path").innerHTML=h;
+}
+
+function start(){
+  S.name="";S.i=0;S.hints=0;S.score=0;S.picks=[];S.hinted={};drawPath();
+  app.innerHTML=`<section class="card hero fade">
+    <h2>آینده در دستان تو</h2>
+    <p class="sub">یک انتخاب، چند مسیر، آینده‌های متفاوت</p>
+    <p>تو دانش‌آموز ششم هستی و چند روز پر از ماجرا پیش رو داری. در هر موقعیت خودت تصمیم می‌گیری، پیامدها را می‌بینی و درباره‌ی آن‌ها فکر می‌کنی. جواب درست یا غلطی در کار نیست؛ هر انتخاب مسیر خودش را دارد.</p>
+    <div class="stats"><span class="chip">${FA(5)} مرحله</span><span class="chip p">${FA(8)} مهارت زندگی</span><span class="chip v">حدود ${FA(10)} دقیقه</span></div>
+    <p><label for="nm">نامت را بنویس:</label></p>
+    <p style="margin-top:6px"><input id="nm" type="text" maxlength="30" placeholder="مثلاً: مهسا" autocomplete="off"></p>
+    <div class="row"><button class="btn" id="go">شروع ماجراجویی</button></div>
+    <p class="note" style="margin-top:18px">اطلاعات تو فقط تا پایان همین بازی روی همین صفحه می‌ماند و ذخیره یا ارسال نمی‌شود.</p>
+  </section>`;
+  $("go").onclick=()=>{S.name=$("nm").value.trim()||"دوست من";stage()};
+  $("nm").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+}
+
+function stage(){
+  const st=STAGES[S.i];drawPath();
+  app.innerHTML=`<section class="card fade">
+    <div class="scene">${girl()}<div>
+      <span class="chip v">مرحله ${FA(S.i+1)} از ${FA(5)}</span> <span class="chip">${st.topic}</span>
+      <h3>${st.title}</h3><p>${esc(S.name)} عزیز، ${st.story}</p></div></div>
+    <p style="margin-top:14px;font-weight:700">تو چه می‌کنی؟</p>
+    <div id="opts">${st.choices.map((c,k)=>`<button class="opt" data-k="${k}">${c.t}</button>`).join("")}</div>
+    <div id="hintbox"></div>
+    <div class="row noprint"><button class="btn alt" id="hb">راهنمای فکر کردن</button></div>
+    <div id="fb"></div></section>`;
+  $("hb").onclick=()=>{
+    if(!S.hinted[S.i]){S.hinted[S.i]=1;S.hints++}
+    $("hintbox").innerHTML=`<div class="hint fade">💡 ${st.hint}</div>`;
+  };
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+}
+
+function choose(k){
+  const st=STAGES[S.i],c=st.choices[k];
+  S.score+=c.pts;S.picks.push({stage:st.title,choice:c.t,skill:c.skill,pts:c.pts,out:c.out});
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===k)b.classList.add("pick")});
+  $("hb").style.display="none";
+  const last=S.i===4;
+  $("fb").innerHTML=`<div class="card fb fade" style="margin-top:16px;background:#fbfffe">
+    <span class="pts">+${FA(c.pts)} امتیاز</span><span class="chip">${c.skill}</span>
+    <h4>پیامد احتمالی</h4><p>${c.out}</p>
+    <h4>یک نکته برای فکر کردن</h4><p>${c.ins}</p>
+    <div class="row"><button class="btn teal" id="nx">${last?"دیدن گزارش ماجراجویی":"مرحله بعد"}</button></div></div>`;
+  $("nx").scrollIntoView({behavior:"smooth",block:"center"});
+  $("nx").onclick=()=>{S.i++;last?finish():stage();window.scrollTo({top:0,behavior:"smooth"})};
+}
+
+const QUESTIONS=[
+ "کدام تصمیم در این ماجراجویی برایت از همه سخت‌تر بود و چرا؟",
+ "اگر می‌توانستی یکی از مرحله‌ها را دوباره بازی کنی، کدام را انتخاب می‌کردی؟ چه چیزی را امتحان می‌کردی؟",
+ "در زندگی واقعی، وقتی تحت فشار هستی، چه کسی می‌تواند به تو کمک کند؟",
+ "کدام یک از مهارت‌ها را دوست داری بیشتر تمرین کنی؟ اولین قدم کوچکت چیست؟"
+];
+
+function finish(){
+  drawPath();
+  const skills=[...new Set(S.picks.map(p=>p.skill))];
+  app.innerHTML=`<section class="card hero fade" id="rep">
+    <h2 style="font-size:2rem">ماجراجویی تمام شد!</h2>
+    <p class="sub">${esc(S.name)} عزیز، آفرین که تا آخر مسیر آمدی.</p>
+    <div class="grid">
+      <div><div class="big">${FA(S.score)}</div>امتیاز از ${FA(15)}</div>
+      <div><div class="big">${FA(S.picks.length)}</div>مرحله تکمیل‌شده</div>
+      <div><div class="big">${FA(S.hints)}</div>بار استفاده از راهنما</div></div>
+    <p>امتیاز این بازی نشان می‌دهد در هر مرحله تا چه اندازه به پیامدها، همدلی، مسئولیت و حل مسئله توجه کرده‌ای. این عدد قضاوتی درباره‌ی تو نیست.</p>
+  </section>
+  <section class="card fade"><h3>مسیری که انتخاب کردی</h3><ul class="sum">
+    ${S.picks.map((p,k)=>`<li><strong>${FA(k+1)}. ${p.stage}</strong><br>${p.choice}<br><span class="chip">${p.skill}</span></li>`).join("")}</ul></section>
+  <section class="card fade"><h3>مهارت‌های مرتبط با انتخاب‌هایت</h3>
+    <div style="margin-top:8px">${skills.map(s=>`<span class="chip v">${s}</span> `).join("")}</div></section>
+  <section class="card fade"><h3>سؤال‌هایی برای گفت‌وگو</h3><ul class="q">${QUESTIONS.map(q=>`<li>${q}</li>`).join("")}</ul>
+    <p class="note">این گزارش فقط توضیح می‌دهد که تو در همین بازی چه انتخاب‌هایی کرده‌ای. این گزارش ابزار تشخیص روان‌شناختی نیست و هوش، شخصیت یا توانایی تو را نمی‌سنجد.</p>
+    <div class="row noprint"><button class="btn" id="pr">چاپ گزارش</button><button class="btn teal" id="dl">دریافت فایل متنی</button><button class="btn alt" id="rs">بازی دوباره</button></div></section>`;
+  $("pr").onclick=()=>window.print();
+  $("dl").onclick=download;
+  $("rs").onclick=start;
+}
+
+function download(){
+  const L=["گزارش بازی «آینده در دستان تو»","نام: "+S.name,"امتیاز: "+FA(S.score)+" از "+FA(15),"مراحل تکمیل‌شده: "+FA(S.picks.length),"استفاده از راهنما: "+FA(S.hints)+" بار","","مسیر انتخاب‌شده:"];
+  S.picks.forEach((p,k)=>L.push(FA(k+1)+". "+p.stage+" — "+p.choice+" (مهارت: "+p.skill+")"));
+  L.push("","سؤال‌هایی برای گفت‌وگو:");QUESTIONS.forEach(q=>L.push("- "+q));
+  L.push("","توجه: این گزارش فقط عملکرد در همین بازی را توصیف می‌کند و ابزار تشخیص روان‌شناختی نیست.");
+  const blob=new Blob(["\uFEFF"+L.join("\r\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="گزارش-آینده-در-دستان-تو.txt";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+(function stars(){let h="";for(let k=0;k<40;k++)h+=`<i style="top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s"></i>`;$("tw").innerHTML=h})();
+start();
+</script>
+</body>
+</html>
